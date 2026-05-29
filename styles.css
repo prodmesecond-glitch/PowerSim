@@ -1,0 +1,820 @@
+/* ===========================
+   Circuit Lab — styles.css
+   Bright, friendly, kid-safe UI
+   =========================== */
+
+:root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --accent: #6366f1;
+    --accent-2: #ec4899;
+    --warn: #f59e0b;
+    --danger: #dc2626;
+    --good: #16a34a;
+    --line: #e2e8f0;
+    --live: #92400e;
+    --neutral: #2563eb;
+    --earth-a: #22c55e;
+    --earth-b: #facc15;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --radius: 12px;
+    --radius-lg: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    overflow: hidden;
+}
+
+#app {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+}
+
+/* ===========================
+   Header
+   =========================== */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    gap: 24px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    color: white;
+    box-shadow: var(--shadow);
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 36px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    animation: pulse 2.4s ease-in-out infinite;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+}
+
+.tagline {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    gap: 10px;
+}
+
+.btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    font-family: inherit;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #16a34a;
+    color: white;
+}
+.btn-primary:hover:not(:disabled) { background: #15803d; }
+
+.btn-secondary {
+    background: #fca5a5;
+    color: #7f1d1d;
+}
+.btn-secondary:hover:not(:disabled) { background: #f87171; }
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+.btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.3); }
+
+.divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 0 6px;
+}
+
+.label-inline {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.toggle-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.toggle-inline input { accent-color: white; cursor: pointer; }
+
+.select {
+    background: white;
+    color: var(--ink);
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ===========================
+   Main 3-column layout
+   =========================== */
+
+main {
+    display: grid;
+    grid-template-columns: 220px 1fr 300px;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* ===========================
+   Toolbox
+   =========================== */
+
+#toolbox {
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    padding: 16px;
+    overflow-y: auto;
+}
+
+#toolbox h2 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+#toolbox .hint {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.tool-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tool {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: grab;
+    transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    user-select: none;
+}
+
+.tool:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.tool:active {
+    cursor: grabbing;
+}
+
+.tool.tool-active {
+    border-color: var(--accent-2);
+    background: #fdf2f8;
+}
+
+.tool-icon {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.tool-svg {
+    width: 32px;
+    height: 32px;
+}
+
+.tool-label {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.1;
+}
+
+.tool-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+#wire-tool {
+    cursor: pointer;
+}
+
+/* ===========================
+   Canvas
+   =========================== */
+
+#canvas-wrapper {
+    position: relative;
+    background:
+        radial-gradient(circle at 0 0, rgba(99, 102, 241, 0.04), transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.04), transparent 50%),
+        var(--bg);
+    overflow: hidden;
+}
+
+#canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: default;
+}
+
+#canvas.wire-mode {
+    cursor: crosshair;
+}
+
+#canvas-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--muted);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#canvas-hint p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+#canvas-hint.hidden {
+    opacity: 0;
+}
+
+/* ===========================
+   Components on canvas
+   =========================== */
+
+.component {
+    cursor: move;
+}
+
+.component-body {
+    transition: filter 0.2s ease;
+}
+
+.component.selected .component-body {
+    filter: drop-shadow(0 0 6px var(--accent-2));
+}
+
+.component-label {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--ink-soft);
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.component-state {
+    font-size: 10px;
+    fill: var(--muted);
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.terminal-group { cursor: crosshair; }
+
+.terminal-hit {
+    fill: transparent;
+    pointer-events: all;
+    cursor: crosshair;
+}
+
+.terminal {
+    cursor: crosshair;
+    pointer-events: none;            /* hit area handles the clicks */
+    transition: r 0.15s ease, fill 0.15s ease, stroke 0.15s ease;
+}
+
+/* Hovering anywhere inside the larger hit area grows the visible pin so
+   the user gets clear feedback that this is a clickable target. */
+.terminal-group:hover .terminal { r: 9; }
+
+.terminal.terminal-L { fill: var(--live); stroke: #451a03; }
+.terminal.terminal-N { fill: var(--neutral); stroke: #1e3a8a; }
+.terminal.terminal-PE { fill: var(--earth-a); stroke: #14532d; }
+.terminal.terminal-generic { fill: #475569; stroke: #1e293b; }
+
+.terminal.pending {
+    stroke: var(--accent-2);
+    stroke-width: 3;
+    r: 10;
+    animation: pulse-ring 1s ease-in-out infinite;
+}
+
+/* Snap preview: when a wire-in-progress is close to this terminal, this
+   is where it will land if the user releases now. */
+.terminal.snap-target {
+    r: 11;
+    stroke: var(--accent-2);
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 6px var(--accent-2)) drop-shadow(0 0 2px var(--accent-2));
+}
+
+/* ===========================
+   Wires
+   =========================== */
+
+.wire-group { cursor: pointer; }
+
+/* White outline behind each wire — keeps crossings clear. */
+.wire-halo {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.wire-group.selected .wire-halo {
+    stroke: var(--accent-2);
+    opacity: 0.45;
+    stroke-width: 11;
+}
+
+.wire {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s ease;
+    cursor: pointer;
+}
+
+.wire.wire-generic { stroke: #94a3b8; }
+.wire.wire-live { stroke: var(--live); }
+.wire.wire-neutral { stroke: var(--neutral); }
+.wire.wire-earth { stroke: var(--earth-a); stroke-dasharray: 6 6; }
+
+.wire.energized {
+    animation: wire-flow 1.2s linear infinite;
+}
+
+.wire.short-circuit {
+    animation: wire-arc 0.11s steps(2, end) infinite;
+    filter: drop-shadow(0 0 6px #fde047) drop-shadow(0 0 14px #fbbf24);
+}
+
+.wire.selected {
+    stroke-width: 6;
+    filter: drop-shadow(0 0 4px var(--accent-2));
+}
+
+.wire-pending {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 3;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 4px rgba(236, 72, 153, 0.5));
+}
+
+/* ===========================
+   Lamp glow
+   =========================== */
+
+.lamp-glow {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.component-lamp.on .lamp-glow {
+    opacity: 1;
+}
+
+.component-lamp.on .lamp-bulb {
+    fill: #fef08a;
+}
+
+.component-lamp.flickering .lamp-glow {
+    animation: flicker 0.2s ease-in-out infinite;
+}
+
+.component-lamp.flickering .lamp-bulb {
+    animation: flicker 0.2s ease-in-out infinite;
+}
+
+.component-tool.flickering .component-body,
+.component-heater.flickering .component-body {
+    animation: shake 0.3s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px #facc15);
+}
+
+/* Heater coil glow */
+.heater-coil {
+    transition: stroke 0.3s ease, filter 0.3s ease;
+}
+
+.component-heater.on .heater-coil {
+    stroke: #ef4444;
+    filter: drop-shadow(0 0 4px #f87171);
+    animation: heater-pulse 1.6s ease-in-out infinite;
+}
+
+.heater-heat-line {
+    opacity: 0;
+}
+
+.component-heater.on .heater-heat-line {
+    opacity: 1;
+    animation: heat-rise 1.5s ease-in infinite;
+}
+
+@keyframes heater-pulse {
+    0%, 100% { stroke: #ef4444; }
+    50%      { stroke: #fde047; }
+}
+
+@keyframes heat-rise {
+    0%   { transform: translateY(0);   opacity: 0; }
+    30%  { opacity: 0.7; }
+    100% { transform: translateY(-30px); opacity: 0; }
+}
+
+/* ===========================
+   Switch / breaker / RCD state
+   =========================== */
+
+.switch-lever {
+    transition: transform 0.25s cubic-bezier(0.4, 1.4, 0.6, 1);
+    transform-origin: 12px 24px;
+}
+
+.component-switch.open .switch-lever {
+    transform: rotate(-30deg);
+}
+
+.component-switch.closed .switch-lever {
+    transform: rotate(0deg);
+}
+
+.breaker-indicator,
+.rcd-indicator {
+    transition: fill 0.2s ease;
+}
+
+.component-breaker.tripped .breaker-indicator,
+.component-rcd.tripped .rcd-indicator {
+    fill: var(--danger);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.component-breaker.tripped .breaker-lever,
+.component-rcd.tripped .rcd-lever {
+    transform: translateY(8px);
+}
+
+.breaker-lever,
+.rcd-lever {
+    transition: transform 0.2s ease;
+}
+
+/* ===========================
+   Spark / short-circuit indicator
+   =========================== */
+
+.spark {
+    pointer-events: none;
+}
+
+.spark circle {
+    fill: #fbbf24;
+    animation: spark-pop 0.4s ease-out forwards;
+}
+
+/* ===========================
+   Right info panel
+   =========================== */
+
+#info-panel {
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 14px;
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.card.hidden {
+    display: none;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.status-idle .status-dot { background: var(--muted); }
+.status-running .status-dot { background: var(--good); animation: pulse 1.2s ease-in-out infinite; }
+.status-warning .status-dot { background: var(--warn); }
+.status-danger .status-dot { background: var(--danger); animation: pulse 0.6s ease-in-out infinite; }
+
+.alerts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.alert {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    border-left: 4px solid var(--accent);
+    background: white;
+    animation: slide-in 0.3s ease-out;
+}
+
+.alert strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.alert-info { border-color: var(--accent); }
+.alert-success { border-color: var(--good); background: #f0fdf4; }
+.alert-warning { border-color: var(--warn); background: #fffbeb; }
+.alert-danger { border-color: var(--danger); background: #fef2f2; }
+.alert-tip { border-color: #a855f7; background: #faf5ff; }
+
+#selection-info {
+    font-size: 13px;
+}
+
+.sel-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.sel-row:last-child { border-bottom: 0; }
+
+.sel-label { color: var(--muted); }
+
+.sel-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.sel-actions .btn {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.btn-toggle {
+    background: var(--accent);
+    color: white;
+}
+.btn-toggle:hover:not(:disabled) { background: #4f46e5; }
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+.btn-danger:hover:not(:disabled) { background: #b91c1c; }
+
+.legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.swatch {
+    display: inline-block;
+    width: 22px;
+    height: 8px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+}
+
+/* ===========================
+   Footer
+   =========================== */
+
+footer {
+    padding: 8px 24px;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+footer p {
+    margin: 0;
+}
+
+kbd {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-family: monospace;
+}
+
+/* ===========================
+   Animations
+   =========================== */
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.85; }
+}
+
+@keyframes pulse-ring {
+    0%, 100% { stroke-opacity: 1; }
+    50% { stroke-opacity: 0.3; }
+}
+
+@keyframes wire-flow {
+    0% { stroke-dasharray: 8 8; stroke-dashoffset: 0; }
+    100% { stroke-dasharray: 8 8; stroke-dashoffset: -16; }
+}
+
+/* Fast electric-arc flicker for unprotected shorts — like the
+   blinding white-yellow flash of a real wire-to-wire short. */
+@keyframes wire-arc {
+    0%   { stroke: #fef9c3; stroke-width: 7; }
+    50%  { stroke: #ffffff; stroke-width: 9; }
+    100% { stroke: #fbbf24; stroke-width: 5; }
+}
+
+/* Welding spark — a tiny streak that flies ballistically outward, cools
+   from white-hot to yellow → orange → red as it travels, then fades. */
+.weld-spark {
+    animation: weld-spark-move var(--spark-dur, 0.9s) cubic-bezier(0.16, 0.6, 0.4, 1) forwards;
+}
+
+.weld-spark line {
+    stroke: #ffffff;
+    animation: weld-spark-cool var(--spark-dur, 0.9s) ease-out forwards;
+    filter: drop-shadow(0 0 1.5px #fbbf24);
+}
+
+@keyframes weld-spark-move {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(var(--dx, 0), var(--dy, 30px)); }
+}
+
+@keyframes weld-spark-cool {
+    0%   { stroke: #ffffff; opacity: 1; }
+    25%  { stroke: #fef9c3; }
+    50%  { stroke: #fbbf24; }
+    75%  { stroke: #f97316; opacity: 0.9; }
+    100% { stroke: #b91c1c; opacity: 0; }
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    20% { opacity: 0.3; }
+    40% { opacity: 1; }
+    60% { opacity: 0.5; }
+    80% { opacity: 0.9; }
+}
+
+@keyframes spark-pop {
+    0% { transform: scale(0); opacity: 1; }
+    60% { transform: scale(1.4); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes slide-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-3px); }
+    40% { transform: translateX(3px); }
+    60% { transform: translateX(-2px); }
+    80% { transform: translateX(2px); }
+}
+
+.shake { animation: shake 0.4s ease-in-out; }
+
+/* ===========================
+   Responsive niceties
+   =========================== */
+
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: 180px 1fr 240px;
+    }
+    .tool-label { font-size: 12px; }
+    .tool-sub { font-size: 10px; }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Circuit Lab — Learn AC Circuits</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="brand">
+                <span class="brand-icon">⚡</span>
+                <div>
+                    <h1>Circuit Lab</h1>
+                    <p class="tagline">Build, break, and learn how electricity flows</p>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="simulate-btn" class="btn btn-primary">▶ Simulate</button>
+                <button id="stop-btn" class="btn btn-secondary" disabled>■ Stop</button>
+                <button id="reset-btn" class="btn btn-ghost">↺ Clear</button>
+                <div class="divider"></div>
+                <button id="save-btn" class="btn btn-ghost" title="Download circuit as JSON">💾 Save</button>
+                <button id="load-btn" class="btn btn-ghost" title="Load a saved circuit">📂 Load</button>
+                <button id="share-btn" class="btn btn-ghost" title="Copy a shareable link">🔗 Share</button>
+                <div class="divider"></div>
+                <label class="label-inline toggle-inline">
+                    <input type="checkbox" id="orthogonal-toggle" />
+                    <span>Right-angle wires</span>
+                </label>
+                <div class="divider"></div>
+                <label for="example-select" class="label-inline">Try an example:</label>
+                <select id="example-select" class="select">
+                    <option value="">— pick one —</option>
+                    <option value="working">💡 A lamp that works</option>
+                    <option value="open-switch">🔘 Open switch (lamp off)</option>
+                    <option value="short">⚠️ Short circuit (breaker saves the day)</option>
+                    <option value="burning-short">⚡ Short circuit — no breaker (sparks!)</option>
+                    <option value="ground-fault">⚡ Ground fault (tool with broken insulation)</option>
+                    <option value="heater">♨️ Boiler / heater running</option>
+                    <option value="broken-heater">♨️⚡ Broken heater (RCD trips on leak)</option>
+                    <option value="stair-light">🪜 Stair light (two 2-way switches)</option>
+                    <option value="selector-demo">🎛️ Selector picks one of three loads</option>
+                    <option value="unprotected">😬 Unprotected circuit</option>
+                </select>
+            </div>
+        </header>
+
+        <main>
+            <aside id="toolbox" aria-label="Component toolbox">
+                <h2>Parts</h2>
+                <p class="hint">Drag a part onto the board.</p>
+                <div class="tool-list">
+                    <div class="tool" draggable="true" data-type="ac-source">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <rect x="6" y="6" width="36" height="36" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                                <circle cx="18" cy="20" r="2.5" fill="#facc15"/>
+                                <circle cx="30" cy="20" r="2.5" fill="#facc15"/>
+                                <rect x="22" y="30" width="4" height="6" fill="#facc15"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">AC Outlet</div>
+                        <div class="tool-sub">230 V • 50 Hz</div>
+                    </div>
+
+                    <div class="tool" draggable="true" data-type="breaker">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <rect x="10" y="6" width="28" height="36" rx="3" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+                                <rect x="20" y="14" width="8" height="14" rx="2" fill="#f1f5f9"/>
+                                <circle cx="24" cy="34" r="3" fill="#22c55e"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">Circuit Breaker</div>
+                        <div class="tool-sub">Trips on overload</div>
+                    </div>
+
+                    <div class="tool" draggable="true" data-type="rcd">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <rect x="10" y="6" width="28" height="36" rx="3" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
+                                <path d="M20 14 L28 14 L24 24 L28 24 L18 36 L22 26 L18 26 Z" fill="#fef9c3" stroke="#0f172a"/>
+                                <circle cx="24" cy="40" r="2" fill="#fef9c3"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">RCD</div>
+                        <div class="tool-sub">Stops leaks (shock safety)</div>
+                    </div>
+
+                    <div class="tool" draggable="true" data-type="switch">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <circle cx="12" cy="24" r="4" fill="#0f172a"/>
+                                <circle cx="36" cy="24" r="4" fill="#0f172a"/>
+                                <line x1="12" y1="24" x2="32" y2="14" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">Switch</div>
+                        <div class="tool-sub">Click to flip</div>
+                    </div>
+
+                    <div class="tool" draggable="true" data-type="spdt">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <circle cx="8"  cy="24" r="3.5" fill="#0f172a"/>
+                                <circle cx="40" cy="10" r="3.5" fill="#0f172a"/>
+                                <circle cx="40" cy="38" r="3.5" fill="#0f172a"/>
+                                <line x1="8" y1="24" x2="40" y2="10" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">2-Way Switch</div>
+                        <div class="tool-sub">Pass-through (A ↔ B)</div>
+                    </div>
+
+                    <div class="tool" draggable="true" data-type="selector">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <circle cx="8"  cy="24" r="3.5" fill="#0f172a"/>
+                                <circle cx="40" cy="8"  r="3.5" fill="#0f172a"/>
+                                <circle cx="40" cy="24" r="3.5" fill="#0f172a"/>
+                                <circle cx="40" cy="40" r="3.5" fill="#0f172a"/>
+                                <circle cx="24" cy="24" r="8"   fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                                <line x1="24" y1="24" x2="36" y2="22" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="24" cy="24" r="1.5" fill="#0f172a"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">Selector</div>
+                        <div class="tool-sub">3-way rotary knob</div>
+                    </div>
+
+                    <div class="tool" draggable="true" data-type="lamp">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <path d="M24 6 C16 6 12 14 14 20 C16 24 18 26 18 30 L30 30 C30 26 32 24 34 20 C36 14 32 6 24 6 Z" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
+                                <rect x="19" y="32" width="10" height="4" fill="#94a3b8"/>
+                                <rect x="20" y="37" width="8" height="3" fill="#64748b"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">Lamp</div>
+                        <div class="tool-sub">A light bulb</div>
+                    </div>
+
+                    <div class="tool" draggable="true" data-type="tool">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <rect x="6" y="20" width="24" height="14" rx="2" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+                                <rect x="30" y="23" width="10" height="8" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+                                <rect x="10" y="34" width="6" height="8" fill="#1e293b"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">Power Tool</div>
+                        <div class="tool-sub">Drill (a load)</div>
+                    </div>
+
+                    <div class="tool" draggable="true" data-type="heater">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <rect x="6" y="8" width="36" height="32" rx="3" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                                <path d="M10 24 L14 18 L18 30 L22 18 L26 30 L30 18 L34 30 L38 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M16 6 Q14 2 18 0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                                <path d="M24 6 Q22 2 26 0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                                <path d="M32 6 Q30 2 34 0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">Heater / Boiler</div>
+                        <div class="tool-sub">Big load (2000 W)</div>
+                    </div>
+
+                    <div class="tool" data-type="wire" id="wire-tool">
+                        <div class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" class="tool-svg">
+                                <path d="M6 24 Q16 10 24 24 T42 24" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <circle cx="6" cy="24" r="3" fill="#dc2626"/>
+                                <circle cx="42" cy="24" r="3" fill="#dc2626"/>
+                            </svg>
+                        </div>
+                        <div class="tool-label">Wire</div>
+                        <div class="tool-sub">Click two dots to connect</div>
+                    </div>
+                </div>
+            </aside>
+
+            <div id="canvas-wrapper">
+                <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                        </pattern>
+                        <radialGradient id="glow-on" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fde047" stop-opacity="1"/>
+                            <stop offset="60%" stop-color="#facc15" stop-opacity="0.6"/>
+                            <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+                        </radialGradient>
+                        <filter id="spark">
+                            <feGaussianBlur stdDeviation="2"/>
+                        </filter>
+                    </defs>
+                    <rect id="grid-bg" width="100%" height="100%" fill="url(#grid)"/>
+                    <g id="layer-wires"></g>
+                    <g id="layer-components"></g>
+                    <g id="layer-pending"></g>
+                    <g id="layer-sparks"></g>
+                </svg>
+                <div id="canvas-hint">
+                    <p>👋 Drag a part from the left onto this board.</p>
+                    <p>Then click the colored dots to connect them with wires.</p>
+                </div>
+            </div>
+
+            <aside id="info-panel" aria-label="Information panel">
+                <section id="status-card" class="card">
+                    <h2>Status</h2>
+                    <div id="status" class="status status-idle">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Idle — press ▶ Simulate to run</span>
+                    </div>
+                </section>
+
+                <section id="alerts-card" class="card">
+                    <h2>Messages</h2>
+                    <div id="alerts" class="alerts">
+                        <div class="alert alert-info">
+                            <strong>Welcome!</strong>
+                            Build a circuit and press ▶ Simulate to see what happens.
+                        </div>
+                    </div>
+                </section>
+
+                <section id="selection-card" class="card hidden">
+                    <h2>Selected Part</h2>
+                    <div id="selection-info"></div>
+                </section>
+
+                <section id="legend-card" class="card">
+                    <h2>Wire Colors</h2>
+                    <ul class="legend">
+                        <li><span class="swatch" style="background:#92400e"></span>Live (L)</li>
+                        <li><span class="swatch" style="background:#2563eb"></span>Neutral (N)</li>
+                        <li><span class="swatch" style="background:repeating-linear-gradient(45deg,#22c55e,#22c55e 4px,#facc15 4px,#facc15 8px)"></span>Earth (PE)</li>
+                        <li><span class="swatch" style="background:#94a3b8"></span>Not connected yet</li>
+                    </ul>
+                </section>
+            </aside>
+        </main>
+
+        <footer>
+            <p>Tip: click a part to see what it does. Press <kbd>Delete</kbd> to remove it.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
